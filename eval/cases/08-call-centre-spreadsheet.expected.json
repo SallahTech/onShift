@@ -1,0 +1,385 @@
+{
+  "today": "2026-12-04",
+  "notes": "Spreadsheet screenshot. OFF is written in, and is not a shift.",
+  "people": [
+    {
+      "name": "Priya Shah",
+      "shifts": [
+        {
+          "date": "2026-12-14",
+          "start": "14:00",
+          "end": "22:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-15",
+          "start": "14:00",
+          "end": "22:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-16",
+          "start": "09:00",
+          "end": "17:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-17",
+          "start": "09:00",
+          "end": "17:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-19",
+          "start": "22:00",
+          "end": "06:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-20",
+          "start": "22:00",
+          "end": "06:00",
+          "kind": "work"
+        }
+      ]
+    },
+    {
+      "name": "Kwame Asante",
+      "shifts": [
+        {
+          "date": "2026-12-14",
+          "start": "09:00",
+          "end": "17:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-15",
+          "start": "09:00",
+          "end": "17:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-16",
+          "start": "09:00",
+          "end": "17:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-17",
+          "start": "09:00",
+          "end": "17:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-18",
+          "start": "09:00",
+          "end": "17:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-19",
+          "start": "09:00",
+          "end": "17:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-20",
+          "start": "09:00",
+          "end": "17:00",
+          "kind": "work"
+        }
+      ]
+    },
+    {
+      "name": "Elena Rossi",
+      "shifts": []
+    },
+    {
+      "name": "Oliver Brown",
+      "shifts": [
+        {
+          "date": "2026-12-14",
+          "start": "22:00",
+          "end": "06:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-15",
+          "start": "22:00",
+          "end": "06:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-16",
+          "start": "22:00",
+          "end": "06:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-17",
+          "start": "22:00",
+          "end": "06:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-18",
+          "start": "22:00",
+          "end": "06:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-19",
+          "start": "22:00",
+          "end": "06:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-20",
+          "start": "09:00",
+          "end": "17:00",
+          "kind": "work"
+        }
+      ]
+    },
+    {
+      "name": "Aisha Bello",
+      "shifts": [
+        {
+          "date": "2026-12-14",
+          "start": "22:00",
+          "end": "06:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-15",
+          "start": "22:00",
+          "end": "06:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-16",
+          "start": "22:00",
+          "end": "06:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-17",
+          "start": "09:00",
+          "end": "17:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-18",
+          "start": "09:00",
+          "end": "17:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-19",
+          "start": "09:00",
+          "end": "17:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-20",
+          "start": "14:00",
+          "end": "22:00",
+          "kind": "work"
+        }
+      ]
+    },
+    {
+      "name": "Marek Kowalski",
+      "shifts": [
+        {
+          "date": "2026-12-14",
+          "start": "09:00",
+          "end": "17:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-15",
+          "start": "09:00",
+          "end": "17:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-16",
+          "start": "09:00",
+          "end": "17:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-17",
+          "start": "09:00",
+          "end": "17:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-18",
+          "start": "09:00",
+          "end": "17:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-19",
+          "start": "22:00",
+          "end": "06:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-20",
+          "start": "22:00",
+          "end": "06:00",
+          "kind": "work"
+        }
+      ]
+    },
+    {
+      "name": "Chloe Martin",
+      "shifts": [
+        {
+          "date": "2026-12-14",
+          "start": "22:00",
+          "end": "06:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-15",
+          "start": "22:00",
+          "end": "06:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-16",
+          "start": "14:00",
+          "end": "22:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-17",
+          "start": "14:00",
+          "end": "22:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-18",
+          "start": "22:00",
+          "end": "06:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-19",
+          "start": "22:00",
+          "end": "06:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-20",
+          "start": "22:00",
+          "end": "06:00",
+          "kind": "work"
+        }
+      ]
+    },
+    {
+      "name": "Yusuf Demir",
+      "shifts": [
+        {
+          "date": "2026-12-14",
+          "start": "22:00",
+          "end": "06:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-15",
+          "start": "22:00",
+          "end": "06:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-16",
+          "start": "22:00",
+          "end": "06:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-17",
+          "start": "09:00",
+          "end": "17:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-18",
+          "start": "09:00",
+          "end": "17:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-19",
+          "start": "09:00",
+          "end": "17:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-20",
+          "start": "22:00",
+          "end": "06:00",
+          "kind": "work"
+        }
+      ]
+    },
+    {
+      "name": "Hannah Lee",
+      "shifts": [
+        {
+          "date": "2026-12-14",
+          "start": "14:00",
+          "end": "22:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-15",
+          "start": "14:00",
+          "end": "22:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-16",
+          "start": "14:00",
+          "end": "22:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-20",
+          "start": "22:00",
+          "end": "06:00",
+          "kind": "work"
+        }
+      ]
+    },
+    {
+      "name": "Ibrahim Touray",
+      "shifts": [
+        {
+          "date": "2026-12-17",
+          "start": "14:00",
+          "end": "22:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-18",
+          "start": "14:00",
+          "end": "22:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-19",
+          "start": "14:00",
+          "end": "22:00",
+          "kind": "work"
+        }
+      ]
+    }
+  ]
+}

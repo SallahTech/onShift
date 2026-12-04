@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+build/
+next-env.d.ts
+*.tsbuildinfo
+
+# Environment and secrets: only .env.example is committed
+.env
+.env.*
+!.env.example
+*.pem
+
+# Local data: the dev JSON store holds real teams and shifts
+.data/
+
+# Accuracy test output, and model drafts not yet checked by hand
+eval/results/
+eval/cases/*.draft.json
+
+# Deploy tooling
+.vercel/
+
+# Editors and OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

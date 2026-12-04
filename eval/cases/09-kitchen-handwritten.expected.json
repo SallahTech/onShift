@@ -1,0 +1,133 @@
+{
+  "today": "2026-12-04",
+  "notes": "Handwritten, day names only (no dates). Week commencing 14 December 2026. E = 06:00-14:00, L = 14:00-22:00.",
+  "people": [
+    {
+      "name": "Kofi",
+      "shifts": [
+        {
+          "date": "2026-12-14",
+          "start": "06:00",
+          "end": "14:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-15",
+          "start": "06:00",
+          "end": "14:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-16",
+          "start": "06:00",
+          "end": "14:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-19",
+          "start": "06:00",
+          "end": "14:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-20",
+          "start": "06:00",
+          "end": "14:00",
+          "kind": "work"
+        }
+      ]
+    },
+    {
+      "name": "Maria",
+      "shifts": [
+        {
+          "date": "2026-12-16",
+          "start": "14:00",
+          "end": "22:00",
+          "kind": "work"
+        }
+      ]
+    },
+    {
+      "name": "Lewis",
+      "shifts": [
+        {
+          "date": "2026-12-16",
+          "start": "14:00",
+          "end": "22:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-17",
+          "start": "14:00",
+          "end": "22:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-18",
+          "start": "14:00",
+          "end": "22:00",
+          "kind": "work"
+        }
+      ]
+    },
+    {
+      "name": "Ana",
+      "shifts": [
+        {
+          "date": "2026-12-18",
+          "start": "06:00",
+          "end": "14:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-19",
+          "start": "06:00",
+          "end": "14:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-20",
+          "start": "14:00",
+          "end": "22:00",
+          "kind": "work"
+        }
+      ]
+    },
+    {
+      "name": "Deniz",
+      "shifts": [
+        {
+          "date": "2026-12-16",
+          "start": "06:00",
+          "end": "14:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-17",
+          "start": "06:00",
+          "end": "14:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-18",
+          "start": "14:00",
+          "end": "22:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-19",
+          "start": "14:00",
+          "end": "22:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-20",
+          "start": "14:00",
+          "end": "22:00",
+          "kind": "work"
+        }
+      ]
+    }
+  ]
+}

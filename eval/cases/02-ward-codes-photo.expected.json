@@ -1,0 +1,525 @@
+{
+  "today": "2026-12-04",
+  "notes": "Printed and photographed at an angle in poor light. Crosses the new year.",
+  "people": [
+    {
+      "name": "Sofia Petrou",
+      "shifts": [
+        {
+          "date": "2026-12-21",
+          "start": "07:00",
+          "end": "15:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-24",
+          "start": "20:00",
+          "end": "08:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-25",
+          "start": "20:00",
+          "end": "08:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-26",
+          "start": "20:00",
+          "end": "08:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-27",
+          "start": "13:00",
+          "end": "21:30",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-28",
+          "start": "13:00",
+          "end": "21:30",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-29",
+          "start": "13:00",
+          "end": "21:30",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-30",
+          "start": "07:00",
+          "end": "15:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-31",
+          "start": "07:00",
+          "end": "15:00",
+          "kind": "work"
+        },
+        {
+          "date": "2027-01-01",
+          "start": "07:00",
+          "end": "15:00",
+          "kind": "work"
+        },
+        {
+          "date": "2027-01-03",
+          "start": "07:30",
+          "end": "20:00",
+          "kind": "work"
+        }
+      ]
+    },
+    {
+      "name": "Mehmet Yılmaz",
+      "shifts": [
+        {
+          "date": "2026-12-23",
+          "start": "07:30",
+          "end": "20:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-24",
+          "start": "07:30",
+          "end": "20:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-25",
+          "start": "07:30",
+          "end": "20:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-28",
+          "start": "20:00",
+          "end": "08:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-29",
+          "start": "20:00",
+          "end": "08:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-30",
+          "start": "20:00",
+          "end": "08:00",
+          "kind": "work"
+        },
+        {
+          "date": "2027-01-03",
+          "start": "07:00",
+          "end": "15:00",
+          "kind": "work"
+        }
+      ]
+    },
+    {
+      "name": "Grace Mensah",
+      "shifts": [
+        {
+          "date": "2026-12-21",
+          "start": "13:00",
+          "end": "21:30",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-22",
+          "start": "13:00",
+          "end": "21:30",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-23",
+          "start": "13:00",
+          "end": "21:30",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-24",
+          "start": "07:30",
+          "end": "20:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-25",
+          "start": "07:30",
+          "end": "20:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-26",
+          "start": "07:30",
+          "end": "20:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-27",
+          "start": "07:30",
+          "end": "20:00",
+          "kind": "work"
+        },
+        {
+          "date": "2027-01-03",
+          "start": "07:00",
+          "end": "15:00",
+          "kind": "work"
+        }
+      ]
+    },
+    {
+      "name": "Tom Hughes",
+      "shifts": [
+        {
+          "date": "2026-12-22",
+          "start": "07:00",
+          "end": "15:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-23",
+          "start": null,
+          "end": null,
+          "kind": "leave"
+        },
+        {
+          "date": "2026-12-24",
+          "start": null,
+          "end": null,
+          "kind": "leave"
+        },
+        {
+          "date": "2026-12-25",
+          "start": "13:00",
+          "end": "21:30",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-26",
+          "start": "20:00",
+          "end": "08:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-27",
+          "start": "20:00",
+          "end": "08:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-28",
+          "start": "20:00",
+          "end": "08:00",
+          "kind": "work"
+        },
+        {
+          "date": "2027-01-01",
+          "start": "07:00",
+          "end": "15:00",
+          "kind": "work"
+        },
+        {
+          "date": "2027-01-02",
+          "start": "07:00",
+          "end": "15:00",
+          "kind": "work"
+        },
+        {
+          "date": "2027-01-03",
+          "start": "07:00",
+          "end": "15:00",
+          "kind": "work"
+        }
+      ]
+    },
+    {
+      "name": "Fatou Ceesay",
+      "shifts": [
+        {
+          "date": "2026-12-24",
+          "start": "13:00",
+          "end": "21:30",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-25",
+          "start": "13:00",
+          "end": "21:30",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-26",
+          "start": "13:00",
+          "end": "21:30",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-27",
+          "start": "20:00",
+          "end": "08:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-28",
+          "start": "20:00",
+          "end": "08:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-29",
+          "start": "20:00",
+          "end": "08:00",
+          "kind": "work"
+        },
+        {
+          "date": "2027-01-02",
+          "start": "13:00",
+          "end": "21:30",
+          "kind": "work"
+        },
+        {
+          "date": "2027-01-03",
+          "start": "13:00",
+          "end": "21:30",
+          "kind": "work"
+        }
+      ]
+    },
+    {
+      "name": "Lena Novak",
+      "shifts": [
+        {
+          "date": "2026-12-27",
+          "start": "07:30",
+          "end": "20:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-28",
+          "start": "07:30",
+          "end": "20:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-29",
+          "start": "13:00",
+          "end": "21:30",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-30",
+          "start": "07:30",
+          "end": "20:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-31",
+          "start": "07:30",
+          "end": "20:00",
+          "kind": "work"
+        },
+        {
+          "date": "2027-01-01",
+          "start": "20:00",
+          "end": "08:00",
+          "kind": "work"
+        },
+        {
+          "date": "2027-01-02",
+          "start": "20:00",
+          "end": "08:00",
+          "kind": "work"
+        },
+        {
+          "date": "2027-01-03",
+          "start": "20:00",
+          "end": "08:00",
+          "kind": "work"
+        }
+      ]
+    },
+    {
+      "name": "Priya Shah",
+      "shifts": [
+        {
+          "date": "2026-12-21",
+          "start": "07:00",
+          "end": "15:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-22",
+          "start": "07:00",
+          "end": "15:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-23",
+          "start": "07:00",
+          "end": "15:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-24",
+          "start": null,
+          "end": null,
+          "kind": "leave"
+        },
+        {
+          "date": "2026-12-25",
+          "start": null,
+          "end": null,
+          "kind": "leave"
+        },
+        {
+          "date": "2026-12-27",
+          "start": "07:00",
+          "end": "15:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-28",
+          "start": "07:00",
+          "end": "15:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-29",
+          "start": "07:00",
+          "end": "15:00",
+          "kind": "work"
+        },
+        {
+          "date": "2027-01-02",
+          "start": "07:00",
+          "end": "15:00",
+          "kind": "work"
+        },
+        {
+          "date": "2027-01-03",
+          "start": "07:00",
+          "end": "15:00",
+          "kind": "work"
+        }
+      ]
+    },
+    {
+      "name": "Kwame Asante",
+      "shifts": [
+        {
+          "date": "2026-12-22",
+          "start": "07:00",
+          "end": "15:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-23",
+          "start": "13:00",
+          "end": "21:30",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-24",
+          "start": "13:00",
+          "end": "21:30",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-25",
+          "start": "13:00",
+          "end": "21:30",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-29",
+          "start": "13:00",
+          "end": "21:30",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-30",
+          "start": "13:00",
+          "end": "21:30",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-31",
+          "start": "13:00",
+          "end": "21:30",
+          "kind": "work"
+        },
+        {
+          "date": "2027-01-01",
+          "start": "07:30",
+          "end": "20:00",
+          "kind": "work"
+        },
+        {
+          "date": "2027-01-02",
+          "start": "07:30",
+          "end": "20:00",
+          "kind": "work"
+        },
+        {
+          "date": "2027-01-03",
+          "start": "07:30",
+          "end": "20:00",
+          "kind": "work"
+        }
+      ]
+    },
+    {
+      "name": "Elena Rossi",
+      "shifts": [
+        {
+          "date": "2026-12-25",
+          "start": "07:30",
+          "end": "20:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-26",
+          "start": "20:00",
+          "end": "08:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-27",
+          "start": "20:00",
+          "end": "08:00",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-30",
+          "start": "13:00",
+          "end": "21:30",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-31",
+          "start": "13:00",
+          "end": "21:30",
+          "kind": "work"
+        },
+        {
+          "date": "2027-01-01",
+          "start": "13:00",
+          "end": "21:30",
+          "kind": "work"
+        },
+        {
+          "date": "2027-01-02",
+          "start": "07:30",
+          "end": "20:00",
+          "kind": "work"
+        }
+      ]
+    }
+  ]
+}

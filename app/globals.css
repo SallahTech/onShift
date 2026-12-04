@@ -1,0 +1,1490 @@
+/*
+  Onshift design tokens
+  Ink on printer paper, and a highlighter: the one thing every shift worker
+  does to a printed rota. Yellow is reserved for "you", with one exception:
+  in dark mode the upload button (.btn-upload) is yellow too, because an
+  ink-on-white button reads as neutral on a dark page. Nothing else.
+*/
+:root {
+  --paper: #f2f3f5;
+  --sheet: #ffffff;
+  --ink: #172036;
+  --pencil: #596176;
+  --rule: #d6d9e0;
+  --rule-strong: #b9bec9;
+  --hi: #ffe247;
+  --hi-ink: #172036;
+  --redpen: #c42e27;
+
+  --font: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+
+  /* Type scale: 1.25 ratio from a 17px base, set for phones read at arm's length. */
+  --t-small: 0.8125rem;
+  --t-body: 1.0625rem;
+  --t-lead: 1.1875rem;
+  --t-h2: 1.5rem;
+  --t-h1: 2.125rem;
+  --t-display: clamp(2.5rem, 9vw, 3.75rem);
+
+  --r-input: 10px;
+  --r-button: 14px;
+  --r-sheet: 22px;
+
+  --gutter: 1.25rem;
+  --measure: 34rem;
+  color-scheme: light;
+}
+
+/*
+  Night shift mode: blue-black paper, never pure black. Kept low in
+  saturation so it stays neutral on OLED phones, with a clear step up from
+  --paper to --sheet so cards lift off the page.
+
+  Two blocks, kept identical on purpose: the first is the device preference,
+  which a reader who has pinned light opts out of; the second is a reader who
+  has pinned dark. Change one, change the other.
+*/
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #13171f;
+    --sheet: #1f2531;
+    --ink: #e9ebf1;
+    --pencil: #a2a9ba;
+    --rule: #343c4d;
+    --rule-strong: #535d73;
+    --redpen: #ff7a6e;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --paper: #13171f;
+  --sheet: #1f2531;
+  --ink: #e9ebf1;
+  --pencil: #a2a9ba;
+  --rule: #343c4d;
+  --rule-strong: #535d73;
+  --redpen: #ff7a6e;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--t-body);
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- */
+/* Layout                                                           */
+/* ---------------------------------------------------------------- */
+
+.page {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 0 var(--gutter) 2.5rem;
+  min-height: 100dvh;
+}
+
+/*
+  Room for the fixed dock, but only on a page that has one. The landing page
+  does not, and reserving 7rem there is dead space that scrolls for nothing.
+*/
+.page:has(.dock) {
+  padding-bottom: calc(7rem + env(safe-area-inset-bottom));
+}
+
+/*
+  The topbar stays put while the page scrolls. It carries Back and the theme
+  switch, and the shift list is long enough that both would otherwise scroll
+  out of reach. z-index sits above the page and the bottom dock (10), below
+  the toast (30) and the reading overlay (50).
+*/
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--paper);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 0 0.5rem;
+  font-weight: 800;
+  font-size: var(--t-body);
+  letter-spacing: -0.01em;
+}
+
+/* Fades the content out as it passes under, instead of a hard cut. */
+.topbar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 0.75rem;
+  background: linear-gradient(to bottom, var(--paper), color-mix(in srgb, var(--paper) 0%, transparent));
+  pointer-events: none;
+}
+
+/* Flex, so the link is exactly as tall as the wordmark inside it. As an inline
+   box it was a full line tall with the wordmark at the top, which sat the logo
+   a few pixels above Back and the theme switch. */
+.topbar a {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+.wordmark svg {
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+
+/* ---------------------------------------------------------------- */
+/* Type                                                             */
+/* ---------------------------------------------------------------- */
+
+.display {
+  font-size: var(--t-display);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.h1 {
+  font-size: var(--t-h1);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.h2 {
+  font-size: var(--t-h2);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.lead {
+  font-size: var(--t-lead);
+  line-height: 1.5;
+  color: var(--pencil);
+  max-width: 30em;
+  text-wrap: pretty;
+}
+
+.muted {
+  color: var(--pencil);
+}
+
+.small {
+  font-size: var(--t-small);
+  line-height: 1.45;
+}
+
+/* ---------------------------------------------------------------- */
+/* Highlighter                                                      */
+/* ---------------------------------------------------------------- */
+
+/* A marker stroke: soft ragged ends, slightly uneven, multiplied onto paper. */
+.hi {
+  --hi-progress: 100%;
+  background-image: linear-gradient(
+    100deg,
+    transparent 0,
+    color-mix(in srgb, var(--hi) 70%, transparent) 0.25em,
+    var(--hi) 0.6em,
+    var(--hi) calc(100% - 0.6em),
+    color-mix(in srgb, var(--hi) 75%, transparent) calc(100% - 0.2em),
+    transparent 100%
+  );
+  background-repeat: no-repeat;
+  background-size: var(--hi-progress) 78%;
+  background-position: 0 60%;
+  color: var(--hi-ink);
+}
+
+@keyframes stroke {
+  from {
+    background-size: 0% 78%;
+  }
+  to {
+    background-size: 100% 78%;
+  }
+}
+
+.hi-animate {
+  animation: stroke 650ms cubic-bezier(0.6, 0.05, 0.3, 1) both;
+}
+
+/* ---------------------------------------------------------------- */
+/* Buttons                                                          */
+/* ---------------------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.5rem;
+  padding: 0 1.4rem;
+  border-radius: var(--r-button);
+  border: 0;
+  font-weight: 700;
+  font-size: var(--t-body);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 120ms ease, background-color 120ms ease;
+  touch-action: manipulation;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: var(--paper);
+  width: 100%;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px var(--rule-strong);
+  width: 100%;
+}
+
+.btn-text {
+  background: none;
+  border: 0;
+  padding: 0.5rem 0;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.btn[disabled] {
+  opacity: 0.5;
+  cursor: progress;
+}
+
+/* Bottom action bar: thumbs live at the bottom of the screen. */
+.dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.85rem var(--gutter) calc(0.85rem + env(safe-area-inset-bottom));
+  background: linear-gradient(to top, var(--paper) 70%, color-mix(in srgb, var(--paper) 0%, transparent));
+  z-index: 10;
+}
+
+.dock > * {
+  display: flex;
+  max-width: calc(var(--measure) - 2 * var(--gutter));
+  margin: 0 auto;
+}
+
+/* ---------------------------------------------------------------- */
+/* Rota sheet (hero illustration)                                   */
+/* ---------------------------------------------------------------- */
+
+/*
+  The rota sheet is a picture of the paper you photograph, not part of the
+  interface, so it stays ink-on-white in dark mode. Re-declaring the tokens
+  here means everything inside it — rules, headings, the highlighter stroke —
+  keeps its light value without being restated rule by rule.
+*/
+.sheet {
+  --sheet: #ffffff;
+  --ink: #172036;
+  --pencil: #596176;
+  --rule: #d6d9e0;
+  --rule-strong: #b9bec9;
+  --hi-ink: #172036;
+  color-scheme: light;
+  color: var(--ink);
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  padding: 0.9rem 0.9rem 0.6rem;
+  transform: rotate(-1.4deg);
+  box-shadow: 0 1px 0 var(--rule), 0 18px 30px -22px rgba(23, 32, 54, 0.35);
+  margin: 1.75rem 0.25rem 2.25rem;
+}
+
+/*
+  In dark mode a white sheet is the brightest thing on screen and pulls the
+  eye off the headline. Dim it to paper under a desk lamp: off-white, with a
+  deeper shadow so it still sits above the page.
+*/
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .sheet {
+    --sheet: #e2e4ea;
+    --rule: #c6cad3;
+    --rule-strong: #a9aebb;
+    box-shadow: 0 24px 44px -18px rgba(0, 0, 0, 0.65);
+  }
+}
+
+:root[data-theme="dark"] .sheet {
+  --sheet: #e2e4ea;
+  --rule: #c6cad3;
+  --rule-strong: #a9aebb;
+  box-shadow: 0 24px 44px -18px rgba(0, 0, 0, 0.65);
+}
+
+.sheet-title {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--pencil);
+  margin-bottom: 0.4rem;
+}
+
+.grid {
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.grid-row {
+  display: grid;
+  grid-template-columns: 4.6rem repeat(7, 1fr);
+  align-items: center;
+  border-bottom: 1px solid var(--rule);
+  padding: 0.42rem 0.3rem;
+  text-align: center;
+}
+
+.grid-row > :first-child {
+  text-align: left;
+  white-space: nowrap;
+}
+
+.grid-head {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--pencil);
+}
+
+.grid .off {
+  color: var(--rule-strong);
+}
+
+/* One continuous marker stroke across "your" row. */
+.grid-row.me {
+  border-bottom-color: transparent;
+  color: var(--hi-ink);
+  background-image: linear-gradient(
+    100deg,
+    transparent 0,
+    color-mix(in srgb, var(--hi) 70%, transparent) 0.25em,
+    var(--hi) 0.6em,
+    var(--hi) calc(100% - 0.6em),
+    color-mix(in srgb, var(--hi) 75%, transparent) calc(100% - 0.2em),
+    transparent 100%
+  );
+  background-repeat: no-repeat;
+  background-position: 0 55%;
+  background-size: 100% 80%;
+  animation: stroke-row 900ms cubic-bezier(0.6, 0.05, 0.3, 1) 450ms both;
+}
+
+@keyframes stroke-row {
+  from {
+    background-size: 0% 80%;
+  }
+  to {
+    background-size: 100% 80%;
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* Steps on the landing page (a real sequence, so numbered)         */
+/* ---------------------------------------------------------------- */
+
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 3.5rem 0 0;
+  counter-reset: step;
+  border-top: 1px solid var(--rule);
+}
+
+.steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 2.25rem 1fr;
+  gap: 0.25rem 0.75rem;
+  padding: 1.15rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.steps li::before {
+  content: counter(step);
+  font-weight: 800;
+  font-size: var(--t-h2);
+  line-height: 1.1;
+  grid-row: span 2;
+}
+
+.steps strong {
+  font-weight: 700;
+}
+
+/* ---------------------------------------------------------------- */
+/* Rows: names and shifts                                           */
+/* ---------------------------------------------------------------- */
+
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 3.75rem;
+  padding: 0.6rem 0.25rem;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.row:focus-visible {
+  outline-offset: -3px;
+}
+
+.name {
+  font-size: var(--t-lead);
+  font-weight: 700;
+  padding: 0.05em 0.35em;
+  margin-left: -0.35em;
+}
+
+.row .count {
+  margin-left: auto;
+  color: var(--pencil);
+  font-size: var(--t-small);
+  white-space: nowrap;
+}
+
+.week-label {
+  font-size: var(--t-small);
+  font-weight: 700;
+  color: var(--pencil);
+  margin: 2rem 0 0.4rem;
+}
+
+.shift {
+  display: grid;
+  grid-template-columns: 3.25rem 1fr auto;
+  align-items: center;
+  gap: 0.9rem;
+  width: 100%;
+  padding: 0.85rem 0.25rem;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.shift-day {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.shift-day .dow {
+  font-size: var(--t-small);
+  color: var(--pencil);
+  font-weight: 600;
+}
+
+.shift-day .dom {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.shift-time {
+  font-size: var(--t-lead);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.shift-meta {
+  font-size: var(--t-small);
+  color: var(--pencil);
+}
+
+.shift-glyph {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--pencil);
+}
+
+.shift.unsure .shift-time {
+  text-decoration: underline wavy var(--redpen);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.3em;
+}
+
+.shift.unsure .shift-time {
+  display: inline-block;
+  margin-bottom: 0.3rem;
+}
+
+.grid-row.me .off {
+  color: color-mix(in srgb, var(--hi-ink) 40%, transparent);
+}
+
+.redpen {
+  color: var(--redpen);
+}
+
+.notice {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  margin-top: 1.25rem;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--redpen) 9%, var(--paper));
+  color: var(--ink);
+  font-size: var(--t-small);
+}
+
+.notice.neutral {
+  background: var(--sheet);
+  box-shadow: inset 0 0 0 1px var(--rule);
+}
+
+.notice.neutral svg {
+  color: var(--pencil);
+}
+
+.notice svg {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  color: var(--redpen);
+  margin-top: 0.05rem;
+}
+
+/* ---------------------------------------------------------------- */
+/* Calendar choices                                                 */
+/* ---------------------------------------------------------------- */
+
+.choices {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 1.75rem;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 4rem;
+  padding: 0 1.1rem;
+  border-radius: var(--r-button);
+  background: var(--sheet);
+  box-shadow: inset 0 0 0 1px var(--rule);
+  text-decoration: none;
+  font-weight: 700;
+  border: 0;
+  width: 100%;
+  cursor: pointer;
+  text-align: left;
+}
+
+.choice .hint {
+  margin-left: auto;
+  font-weight: 400;
+  font-size: var(--t-small);
+  color: var(--pencil);
+}
+
+.choice svg {
+  width: 1.3rem;
+  height: 1.3rem;
+  flex: none;
+}
+
+.choice.chosen {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+/* ---------------------------------------------------------------- */
+/* Forms and sheet dialog                                           */
+/* ---------------------------------------------------------------- */
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+  font-size: var(--t-small);
+  font-weight: 700;
+  color: var(--pencil);
+}
+
+.input {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0 0.9rem;
+  border-radius: var(--r-input);
+  border: 1.5px solid var(--rule-strong);
+  background: var(--sheet);
+  font-size: var(--t-body);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--ink);
+}
+
+.search {
+  margin: 1.25rem 0 0.75rem;
+}
+
+dialog.bottom-sheet {
+  margin: auto auto 0;
+  width: 100%;
+  max-width: var(--measure);
+  border: 0;
+  padding: 0.75rem var(--gutter) calc(1.25rem + env(safe-area-inset-bottom));
+  border-radius: var(--r-sheet) var(--r-sheet) 0 0;
+  background: var(--sheet);
+  color: var(--ink);
+}
+
+dialog.bottom-sheet[open] {
+  animation: sheet-up 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+dialog.bottom-sheet::backdrop {
+  background: rgba(15, 20, 35, 0.45);
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+.grabber {
+  width: 2.5rem;
+  height: 0.3rem;
+  border-radius: 99px;
+  background: var(--rule-strong);
+  margin: 0 auto 1rem;
+}
+
+.time-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+/* ---------------------------------------------------------------- */
+/* Reading state                                                    */
+/* ---------------------------------------------------------------- */
+
+/*
+  Sized to its content and centred by the overlay, rather than inheriting the
+  page's full viewport height, which left everything stranded at the top of a
+  tall window. Wider than the reading measure on a big screen, because what
+  matters here is seeing the rota you just handed over.
+*/
+.reading {
+  min-height: 0;
+  padding-top: 0;
+  width: 100%;
+}
+
+@media (min-width: 720px) {
+  .reading {
+    max-width: 40rem;
+  }
+}
+
+.preview {
+  position: relative;
+  margin: 1.5rem 0;
+  border: 1px solid var(--rule);
+  background: var(--sheet);
+  overflow: hidden;
+  max-height: 52vh;
+  display: grid;
+  place-items: center;
+}
+
+.preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 52vh;
+  object-fit: contain;
+}
+
+.preview .pdf {
+  padding: 4rem 1rem;
+  color: var(--pencil);
+  font-weight: 700;
+}
+
+/* A highlighter pass moving down the page while the rota is read. */
+.preview::after {
+  content: "";
+  position: absolute;
+  left: -5%;
+  right: -5%;
+  height: 9%;
+  top: 0;
+  background: var(--hi);
+  mix-blend-mode: multiply;
+  opacity: 0.85;
+  transform: rotate(-1deg);
+  animation: scan 2.4s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .preview::after {
+    mix-blend-mode: normal;
+    opacity: 0.35;
+  }
+}
+
+:root[data-theme="dark"] .preview::after {
+  mix-blend-mode: normal;
+  opacity: 0.35;
+}
+
+@keyframes scan {
+  0% {
+    top: 2%;
+  }
+  50% {
+    top: 89%;
+  }
+  100% {
+    top: 2%;
+  }
+}
+
+.error {
+  margin-top: 1rem;
+  color: var(--redpen);
+  font-weight: 700;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(6.5rem + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.7rem 1.1rem;
+  border-radius: 99px;
+  font-weight: 700;
+  font-size: var(--t-small);
+  z-index: 30;
+  animation: toast-in 200ms ease-out;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+}
+
+.footer {
+  margin-top: 3rem;
+  font-size: var(--t-small);
+  color: var(--pencil);
+  max-width: 28em;
+}
+
+/* Site credit at the very bottom of every page. */
+.site-footer {
+  margin-top: 4rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  font-size: var(--t-small);
+  color: var(--pencil);
+}
+
+.site-footer strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition: none !important;
+  }
+  .preview::after {
+    display: none;
+  }
+}
+
+.reading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: var(--paper);
+  overflow-y: auto;
+  display: grid;
+  /* "safe" so a block taller than the window still scrolls from its top. */
+  align-content: safe center;
+  justify-items: center;
+  padding: 2rem 0;
+}
+
+/* ---------------------------------------------------------------- */
+/* Touch vs. computer                                               */
+/* ---------------------------------------------------------------- */
+
+.only-pointer {
+  display: none !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .only-pointer {
+    display: flex !important;
+  }
+  .only-touch {
+    display: none !important;
+  }
+}
+
+.dropzone {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.9rem;
+  padding: 1rem;
+  border: 1.5px dashed var(--rule-strong);
+  border-radius: calc(var(--r-button) + 6px);
+  text-align: center;
+  font-size: var(--t-small);
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.dropzone.dragging {
+  border-color: var(--ink);
+  background: color-mix(in srgb, var(--hi) 35%, var(--paper));
+}
+
+/*
+  Dark mode only: the upload button takes the highlighter yellow. On a dark
+  page an ink-on-white button reads as neutral, and this is the one action
+  the landing page exists for. Scoped to the uploader's own buttons (.btn-upload)
+  so yellow stays rare everywhere else.
+*/
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .btn-upload {
+    background: var(--hi);
+    color: var(--hi-ink);
+  }
+}
+
+:root[data-theme="dark"] .btn-upload {
+  background: var(--hi);
+  color: var(--hi-ink);
+}
+
+/* ---------------------------------------------------------------- */
+/* Landing page on wider screens                                    */
+/* ---------------------------------------------------------------- */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+}
+
+/* On phones the sample rota comes first, as a picture of what you'll photograph. */
+.hero .sheet {
+  order: -1;
+}
+
+@media (min-width: 960px) {
+  .page-wide {
+    max-width: 74rem;
+    padding-inline: 3rem;
+  }
+
+  .page-wide .topbar {
+    padding-top: 2rem;
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 4.5rem;
+    align-items: center;
+    min-height: min(42rem, calc(100dvh - 9rem));
+  }
+
+  .hero .sheet {
+    order: 0;
+    margin: 0;
+    padding: 1.4rem 1.4rem 1rem;
+    transform: rotate(2deg);
+  }
+
+  .hero .sheet .grid {
+    font-size: 0.95rem;
+  }
+
+  .hero .grid-row {
+    grid-template-columns: 6rem repeat(7, 1fr);
+    padding-block: 0.6rem;
+  }
+
+  .hero-copy .display {
+    font-size: clamp(3.25rem, 5vw, 4.5rem);
+  }
+
+  .hero-copy > div:has(.dropzone) {
+    max-width: 26rem;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+    border-top: 1px solid var(--rule);
+    margin-top: 4rem;
+    padding-top: 1.5rem;
+  }
+
+  .steps li {
+    border-bottom: 0;
+    padding: 0;
+    align-content: start;
+  }
+
+  .page-wide .footer {
+    margin-top: 2.5rem;
+  }
+}
+
+/* Shown beside the calendar choices on wide screens only; see below. */
+.calendar-summary {
+  display: none;
+}
+
+/* ---------------------------------------------------------------- */
+/* Team pages on wider screens                                      */
+/* ---------------------------------------------------------------- */
+
+/*
+  Each team step is split into an intro (heading, explanation, main action),
+  a body (the list) and an optional aside (secondary actions). On phones they
+  simply stack in that order. From 960px up they sit side by side: intro and
+  aside on the left, the list on the right, so a desktop window isn't one
+  narrow column with empty space either side.
+*/
+@media (min-width: 960px) {
+  .page-team {
+    max-width: 68rem;
+    padding-inline: 3rem;
+  }
+
+  .page-team .topbar {
+    padding-top: 2rem;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "intro body"
+      "aside body";
+    column-gap: 5rem;
+    align-items: start;
+  }
+
+  .step-intro {
+    grid-area: intro;
+  }
+
+  .step-body {
+    grid-area: body;
+    padding-top: 1.5rem;
+  }
+
+  .step-aside {
+    grid-area: aside;
+  }
+
+  /* Without an aside, the intro gets the whole left column and stays in view
+     while the list scrolls, so the main button is always within reach. */
+  .step:not(:has(> .step-aside)) > .step-intro {
+    grid-row: 1 / -1;
+    position: sticky;
+    top: 6.5rem;
+  }
+
+  /* The dock is a fixed bottom bar on phones; on desktop it sits under the intro. */
+  .step .dock {
+    position: static;
+    padding: 0;
+    margin-top: 2rem;
+    background: none;
+  }
+
+  .step .dock > * {
+    max-width: none;
+  }
+
+  .calendar-summary {
+    display: block;
+    margin-top: 2rem;
+    max-width: 24rem;
+  }
+
+  .page-team:has(.dock) {
+    padding-bottom: 2.5rem;
+  }
+
+  /* The edit sheet becomes a centred dialog rather than sliding up from the bottom edge. */
+  dialog.bottom-sheet {
+    margin: auto;
+    border-radius: var(--r-sheet);
+    padding-bottom: 1.25rem;
+  }
+
+  dialog.bottom-sheet .grabber {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* Theme switch                                                     */
+/* ---------------------------------------------------------------- */
+
+.topbar-end {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.theme-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+  padding: 0.1875rem;
+  border: 1px solid var(--rule);
+  border-radius: 99px;
+  background: var(--sheet);
+}
+
+.theme-option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 99px;
+  background: none;
+  color: var(--pencil);
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.theme-option svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.theme-option:hover {
+  color: var(--ink);
+}
+
+.theme-option.is-on {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.theme-option:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------- */
+/* "Your shifts" result card on the landing page                    */
+/* ---------------------------------------------------------------- */
+
+/*
+  On phones the rota leads, then the headline and the uploader, then what the
+  rota turned into. display: contents lets the sheet and the card be ordered
+  independently inside the hero; from 960px up the wrapper becomes a real grid
+  again and holds the two together.
+*/
+.hero-proof {
+  display: contents;
+}
+
+.hero .result-card {
+  order: 1;
+  margin-top: 1.5rem;
+}
+
+.result-card {
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sheet);
+  padding: 0.95rem 1.1rem 0.85rem;
+  box-shadow: 0 18px 30px -24px rgba(23, 32, 54, 0.45);
+}
+
+.result-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 800;
+  font-size: var(--t-small);
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.result-head svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  color: var(--pencil);
+}
+
+.result-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.result-list li {
+  display: grid;
+  grid-template-columns: 3.1rem 1.1rem 1fr;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.48rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.result-list li:last-child {
+  border-bottom: 0;
+}
+
+.result-when {
+  font-size: var(--t-small);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.result-when span {
+  color: var(--pencil);
+  font-weight: 600;
+}
+
+.result-glyph {
+  width: 1.1rem;
+  height: 1.1rem;
+  color: var(--pencil);
+}
+
+.result-what {
+  display: grid;
+  font-size: var(--t-small);
+  line-height: 1.3;
+}
+
+.result-time {
+  color: var(--pencil);
+}
+
+.result-foot {
+  margin: 0.7rem 0 0;
+  font-size: var(--t-small);
+  color: var(--pencil);
+}
+
+/* ---------------------------------------------------------------- */
+/* Drop area                                                        */
+/* ---------------------------------------------------------------- */
+
+.dropzone-title {
+  font-weight: 800;
+  font-size: var(--t-body);
+  color: var(--ink);
+}
+
+@media (min-width: 960px) {
+  /*
+    Reset the phone ordering, which puts the rota first: .hero becomes a grid
+    here and order applies to grid items too. Between this width and the next
+    breakpoint the card sits under the rota, which keeps the rota's seven day
+    columns wide enough to read.
+  */
+  .hero .hero-proof {
+    display: grid;
+    gap: 1.25rem;
+    order: 0;
+  }
+
+  .hero .result-card {
+    order: 0;
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 1200px) {
+  /* Wide enough to stand the card beside the rota instead of under it. */
+  .hero {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
+    gap: 3rem;
+  }
+
+  .hero .hero-proof {
+    grid-template-columns: minmax(0, 1fr) 13.5rem;
+    gap: 1.25rem;
+    align-items: center;
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* Back control in the topbar                                       */
+/* ---------------------------------------------------------------- */
+
+.topbar-start {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.btn-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1rem;
+  padding: 0.3rem 0.65rem 0.3rem 0.4rem;
+  border: 1px solid var(--rule);
+  border-radius: 99px;
+  background: var(--sheet);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--t-small);
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 120ms ease;
+}
+
+.btn-back svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.btn-back:hover {
+  border-color: var(--rule-strong);
+}
+
+.btn-back:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/*
+  On a phone the topbar carries Back, the wordmark, "Not <name>?" and the
+  theme switch. Something has to give: the wordmark is the least useful of
+  the four mid-flow, since Back and the switch are both controls.
+*/
+@media (max-width: 29.99rem) {
+  .topbar-start:has(.btn-back) .wordmark {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* Header as a fixed row, with its own scroll area beneath          */
+/* ---------------------------------------------------------------- */
+
+/*
+  On a device with a mouse the document itself does not scroll. The header is
+  a fixed row and everything under it scrolls in its own region, so the
+  scrollbar starts below the header instead of running the full height of the
+  window.
+
+  Touch screens keep the ordinary document scroll and the sticky header above.
+  Giving a phone a 100dvh inner scroller stops the browser's address bar
+  collapsing as you scroll, which costs real screen height on exactly the
+  devices this app is used on, and there is no visible scrollbar there to tidy
+  up in the first place.
+
+  The horizontal padding does the work that max-width did before: the header
+  and the scroll area are both full width, so the scrollbar sits at the edge
+  of the window, while their contents stay on the same measure and stay
+  aligned with each other.
+*/
+@media (hover: hover) and (pointer: fine) {
+  body {
+    overflow: hidden;
+  }
+
+  /*
+    Only the real page layouts, which are the ones with a scroll region. The
+    reading overlay reuses .page for its measure and padding and must keep
+    them: without this it loses its gutters and its preview stretches the
+    full width of the window.
+  */
+  .page:has(> .page-scroll) {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    min-height: 0;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .page:has(> .page-scroll) > .topbar {
+    position: relative;
+    top: auto;
+    flex: none;
+    padding-inline: max(var(--gutter), calc((100% - var(--measure)) / 2));
+  }
+
+  .page-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-inline: max(var(--gutter), calc((100% - var(--measure)) / 2));
+    padding-bottom: 2.5rem;
+  }
+
+  .page-scroll:has(.dock) {
+    padding-bottom: calc(7rem + env(safe-area-inset-bottom));
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 960px) {
+  .page-wide:has(> .page-scroll) > .topbar,
+  .page-wide .page-scroll {
+    padding-inline: max(3rem, calc((100% - 74rem) / 2));
+  }
+
+  .page-team:has(> .page-scroll) > .topbar,
+  .page-team .page-scroll {
+    padding-inline: max(3rem, calc((100% - 68rem) / 2));
+  }
+
+  /* The dock no longer floats here, so it needs no room reserved below. */
+  .page-team .page-scroll:has(.dock) {
+    padding-bottom: 2.5rem;
+  }
+
+  /* Here the topbar sits outside the scroll area, so stick to its top edge. */
+  .step:not(:has(> .step-aside)) > .step-intro {
+    top: 0;
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* Scrollbars                                                       */
+/* ---------------------------------------------------------------- */
+
+/*
+  A hairline that follows the theme, rather than the platform's 15px bar with
+  arrow buttons. color-scheme already tells the browser which way round to
+  draw it; this just makes it thinner and quieter. Applied to the scrolling
+  regions rather than globally so native controls, like a <select> popup,
+  keep their normal scrollbars.
+*/
+.page-scroll,
+.reading-overlay,
+.bottom-sheet {
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule-strong) transparent;
+}
