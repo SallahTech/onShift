@@ -9,7 +9,7 @@
 
 export type Theme = "device" | "light" | "dark";
 
-export const THEME_STORAGE_KEY = "onshift:theme";
+export const THEME_STORAGE_KEY = "rotasnap:theme";
 
 export const THEMES: readonly Theme[] = ["device", "light", "dark"];
 

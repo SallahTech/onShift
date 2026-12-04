@@ -82,7 +82,7 @@ export function Wordmark() {
   return (
     <span className="wordmark">
       <Mark />
-      Onshift
+      RotaSnap
     </span>
   );
 }

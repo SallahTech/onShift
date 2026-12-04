@@ -34,7 +34,7 @@ export async function checkUploadLimit(req: Request): Promise<LimitResult> {
   if (everyone > PER_DAY_TOTAL) {
     return {
       ok: false,
-      message: "Onshift is very busy today. Try again tomorrow.",
+      message: "RotaSnap is very busy today. Try again tomorrow.",
       retryAfterSeconds: 86400 - (Math.floor(Date.now() / 1000) % 86400),
     };
   }

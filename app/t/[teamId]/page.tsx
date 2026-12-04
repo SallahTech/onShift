@@ -9,7 +9,7 @@ import { personKey } from "@/lib/util";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Find your name on the rota | Onshift",
+  title: "Find your name on the rota | RotaSnap",
   description: "Tap your name and add your shifts to your calendar.",
 };
 

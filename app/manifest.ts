@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Onshift",
-    short_name: "Onshift",
+    name: "RotaSnap",
+    short_name: "RotaSnap",
     description: "Your work rota, in your calendar.",
     start_url: "/",
     display: "standalone",
