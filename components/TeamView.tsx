@@ -69,7 +69,7 @@ function firstName(name: string) {
   return name.split(/\s+/)[0];
 }
 
-const storageKey = (teamId: string) => `onshift:me:${teamId}`;
+const storageKey = (teamId: string) => `rotasnap:me:${teamId}`;
 function remember(teamId: string, name: string | null) {
   try {
     if (name) localStorage.setItem(storageKey(teamId), name);
@@ -161,7 +161,7 @@ export function TeamView(props: {
               <span>Back</span>
             </button>
           )}
-          <a href="/" aria-label="Onshift home">
+          <a href="/" aria-label="RotaSnap home">
             <Wordmark />
           </a>
         </div>

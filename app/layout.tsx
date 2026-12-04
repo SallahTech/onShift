@@ -6,10 +6,10 @@ import { RegisterSW } from "@/components/RegisterSW";
 import { THEME_BOOT_SCRIPT } from "@/lib/theme";
 
 export const metadata: Metadata = {
-  title: "Onshift: your rota in your calendar",
+  title: "RotaSnap: your rota in your calendar",
   description: "Take a photo of your work rota, tap your name, and your shifts appear in your phone's calendar.",
-  applicationName: "Onshift",
-  appleWebApp: { capable: true, title: "Onshift", statusBarStyle: "default" },
+  applicationName: "RotaSnap",
+  appleWebApp: { capable: true, title: "RotaSnap", statusBarStyle: "default" },
   icons: { icon: "/icon.svg", apple: "/apple-touch-icon.png" },
 };
 

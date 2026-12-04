@@ -51,7 +51,7 @@ export function buildCalendar(opts: {
   const lines: string[] = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Onshift//Rota to calendar//EN",
+    "PRODID:-//RotaSnap//Rota to calendar//EN",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     `X-WR-CALNAME:${escapeText(`${opts.name}'s shifts`)}`,

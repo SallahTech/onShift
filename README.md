@@ -1,4 +1,4 @@
-# Onshift
+# RotaSnap
 
 Take a photo of a work rota, tap your name, and your shifts land in your phone's calendar. When a newer rota is uploaded, everyone's calendar updates on its own.
 

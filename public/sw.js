@@ -1,6 +1,6 @@
-// Minimal service worker: makes Onshift installable and keeps the app shell
+// Minimal service worker: makes RotaSnap installable and keeps the app shell
 // available on a bad connection. API calls and calendar feeds always go to the network.
-const CACHE = "onshift-v1";
+const CACHE = "rotasnap-v1";
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["/"])));
