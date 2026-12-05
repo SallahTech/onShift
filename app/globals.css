@@ -1488,3 +1488,154 @@ dialog.bottom-sheet::backdrop {
   scrollbar-width: thin;
   scrollbar-color: var(--rule-strong) transparent;
 }
+
+/* ---------------------------------------------------------------- */
+/* Guides                                                           */
+/* ---------------------------------------------------------------- */
+
+/* A little wider than the app's own pages: these are for reading. */
+.page-guide {
+  --measure: 40rem;
+}
+
+.guide {
+  padding-top: 1.5rem;
+}
+
+.guide > .lead {
+  margin-top: 1rem;
+}
+
+.guide > .lead + .small {
+  margin-top: 0.75rem;
+}
+
+.guide-crumbs {
+  margin-bottom: 0.75rem;
+  font-weight: 700;
+}
+
+.guide-crumbs a {
+  color: var(--pencil);
+  text-decoration: none;
+}
+
+.guide-crumbs a::after {
+  content: " /";
+}
+
+.prose {
+  margin-top: 2rem;
+  text-wrap: pretty;
+}
+
+.prose > * + * {
+  margin-top: 1rem;
+}
+
+.prose h2 {
+  font-size: var(--t-h2);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  margin-top: 2.5rem;
+}
+
+.prose h3 {
+  font-size: var(--t-lead);
+  font-weight: 700;
+  line-height: 1.3;
+  margin-top: 1.75rem;
+}
+
+.prose h2 + *,
+.prose h3 + * {
+  margin-top: 0.5rem;
+}
+
+.prose ul,
+.prose ol {
+  margin-bottom: 0;
+  padding-left: 1.4rem;
+}
+
+.prose li + li {
+  margin-top: 0.5rem;
+}
+
+.prose li::marker {
+  font-weight: 700;
+}
+
+.prose a,
+.guide-more a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.guide-cta {
+  margin-top: 3rem;
+  padding: 1.5rem;
+  border-radius: var(--r-sheet);
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+}
+
+.guide-cta .muted {
+  margin-top: 0.35rem;
+}
+
+.guide-more {
+  margin-top: 3rem;
+}
+
+.guide-more ul {
+  margin: 0.75rem 0 0;
+  padding-left: 1.4rem;
+}
+
+.guide-more li + li {
+  margin-top: 0.5rem;
+}
+
+.guide-list {
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0 0;
+  border-top: 1px solid var(--rule);
+}
+
+.guide-list a {
+  display: grid;
+  gap: 0.3rem;
+  padding: 1.15rem 0;
+  border-bottom: 1px solid var(--rule);
+  text-decoration: none;
+}
+
+.guide-list strong {
+  font-size: var(--t-lead);
+  line-height: 1.3;
+}
+
+.guide-list a:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.site-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  margin-bottom: 0.9rem;
+}
+
+.site-footer nav a {
+  color: var(--pencil);
+  text-decoration: none;
+}
+
+.site-footer nav a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
