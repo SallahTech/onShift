@@ -1,7 +1,9 @@
+import type { Metadata } from "next";
 import { PartOfDayGlyph, Wordmark } from "@/components/glyphs";
 import { ThemeSwitch } from "@/components/ThemeSwitch";
 import { Uploader } from "@/components/Uploader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 
 const DAYS = ["M", "T", "W", "T", "F", "S", "S"];
 const SAMPLE: [string, string[], boolean?][] = [
@@ -26,9 +28,41 @@ const FATOU_SHIFTS: { day: string; date: string; name: string; time: string; par
   { day: "Sun", date: "11", name: "Late", time: "14:00 – 22:00", part: "late" },
 ];
 
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
+/*
+  Structured data: tells search engines this page is a free web app, what it
+  does and where it lives. Google can use it for a richer listing.
+*/
+const STRUCTURED_DATA = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: SITE_NAME,
+  url: `${SITE_URL}/`,
+  description: SITE_DESCRIPTION,
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Any",
+  browserRequirements: "Requires a modern web browser",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "GBP" },
+  featureList: [
+    "Read a work rota or shift schedule from a photo, screenshot or PDF",
+    "Add your shifts to Google Calendar, Apple Calendar or Outlook",
+    "Calendar updates automatically when a newer rota is uploaded",
+    "No account or sign-up needed",
+  ],
+  creator: { "@type": "Organization", name: "SallahTech" },
+};
+
 export default function Home() {
   return (
     <main className="page page-wide">
+      <script
+        type="application/ld+json"
+        // Escape "<" so the JSON can never close the script tag early.
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA).replace(/</g, "\\u003c") }}
+      />
       <header className="topbar">
         <Wordmark />
         <ThemeSwitch />

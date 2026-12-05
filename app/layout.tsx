@@ -3,11 +3,23 @@ import "@fontsource-variable/atkinson-hyperlegible-next";
 import "./globals.css";
 import { InlineScript } from "@/components/InlineScript";
 import { RegisterSW } from "@/components/RegisterSW";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import { THEME_BOOT_SCRIPT } from "@/lib/theme";
 
 export const metadata: Metadata = {
-  title: "RotaSnap: your rota in your calendar",
-  description: "Take a photo of your work rota, tap your name, and your shifts appear in your phone's calendar.",
+  metadataBase: new URL(SITE_URL),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  // Link previews in WhatsApp, Facebook, LinkedIn, iMessage and X. The image
+  // comes from app/opengraph-image.png, which Next picks up on its own.
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    locale: "en_GB",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
+  twitter: { card: "summary_large_image" },
   applicationName: "RotaSnap",
   appleWebApp: { capable: true, title: "RotaSnap", statusBarStyle: "default" },
   icons: { icon: "/icon.svg", apple: "/apple-touch-icon.png" },
