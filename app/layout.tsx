@@ -22,7 +22,17 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
   applicationName: "RotaSnap",
   appleWebApp: { capable: true, title: "RotaSnap", statusBarStyle: "default" },
-  icons: { icon: "/icon.svg", apple: "/apple-touch-icon.png" },
+  // Search results show the site icon too. Google wants a square image at a
+  // multiple of 48px, so the ICO (48px inside) and the 192px PNG come first,
+  // with the SVG for browsers that prefer it.
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+    ],
+    apple: "/apple-touch-icon.png",
+  },
 };
 
 export const viewport: Viewport = {
