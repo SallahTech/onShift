@@ -13,6 +13,8 @@ export function SiteFooter() {
       </nav>
       <p>
         Made by <strong>SallahTech</strong>
+        <span aria-hidden> · </span>
+        <a href="/privacy">Privacy</a>
       </p>
     </footer>
   );

@@ -1,7 +1,6 @@
 "use client";
 
 import { AlertCircle, Check, ChevronLeft, Copy, Link2, Search, Share } from "lucide-react";
-import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Shift } from "@/lib/types";
 import { durationMinutes, endsNextDay, partOfDay } from "@/lib/time";
@@ -95,37 +94,47 @@ export function TeamView(props: {
   demo: boolean;
 }) {
   /*
-    The step lives in the URL, so every step is a history entry: the browser's
-    back button — and the hardware back button on Android, which is the one
-    most people on a phone actually use — steps back through the flow instead
-    of dropping out of it, and a reload keeps your place.
+    The step lives in component state, and the chosen name in localStorage
+    (per team). The URL stays /t/[teamId], so a copied or shared address never
+    opens someone else's shifts for the next person.
 
-    pushState keeps this on the client. Next.js syncs useSearchParams with it,
-    so the server render is not repeated just to change step. An unknown name
-    in the URL falls back to the name list rather than showing someone else's
-    shifts.
+    Each step still gets a history entry, with only the step's kind in
+    history.state: the browser's back button (and the hardware back button on
+    Android, which is the one most people on a phone actually use) steps back
+    through the flow instead of dropping out of it, and a reload keeps your
+    place. The name always comes from this device's storage, never from the
+    history entry, and an unknown name falls back to the name list.
   */
-  const searchParams = useSearchParams();
+  const [step, setStep] = useState<Step>({ kind: "pick" });
 
-  const step: Step = useMemo(() => {
-    const kind = searchParams.get("step");
-    const me = searchParams.get("me");
-    if (!me || !props.people.some((p) => p.name === me)) return { kind: "pick" };
-    if (kind === "check" || kind === "calendar") return { kind, me };
-    return { kind: "pick" };
-  }, [searchParams, props.people]);
+  const stepFrom = useCallback(
+    (kind: unknown): Step => {
+      const me = recall(props.teamId);
+      if ((kind === "check" || kind === "calendar") && me && props.people.some((p) => p.name === me)) return { kind, me };
+      return { kind: "pick" };
+    },
+    [props.teamId, props.people],
+  );
+
+  useEffect(() => {
+    // Older links carried ?step=…&me=Name. Drop them without acting on them.
+    const url = new URL(window.location.href);
+    if (url.searchParams.has("me") || url.searchParams.has("step")) {
+      url.searchParams.delete("me");
+      url.searchParams.delete("step");
+      window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
+    }
+    setStep(stepFrom(window.history.state?.rotasnapStep));
+
+    const onPop = (e: PopStateEvent) => setStep(stepFrom(e.state?.rotasnapStep));
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, [stepFrom]);
 
   const goTo = useCallback((next: Step) => {
-    const params = new URLSearchParams(window.location.search);
-    if (next.kind === "pick") {
-      params.delete("step");
-      params.delete("me");
-    } else {
-      params.set("step", next.kind);
-      params.set("me", next.me);
-    }
-    const query = params.toString();
-    window.history.pushState(null, "", query ? `?${query}` : window.location.pathname);
+    setStep(next);
+    // Keep Next.js's own entries in history.state; add only the step's kind.
+    window.history.pushState({ ...window.history.state, rotasnapStep: next.kind }, "", window.location.pathname);
   }, []);
   const [remembered, setRemembered] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
@@ -156,7 +165,7 @@ export function TeamView(props: {
       <header className="topbar">
         <div className="topbar-start">
           {step.kind !== "pick" && (
-            <button className="btn-back" onClick={() => goTo(previousStep(step))}>
+            <button className="btn-back" aria-label="Back" onClick={() => goTo(previousStep(step))}>
               <ChevronLeft aria-hidden />
               <span>Back</span>
             </button>
@@ -414,8 +423,20 @@ function ShiftRow({ shift: s, onClick }: { shift: Shift; onClick: () => void }) 
     .filter(Boolean)
     .join(", ");
 
+  // The row's visible text is split across columns and abbreviated ("Mon 7",
+  // "20:00–08:00"), so screen readers get one full sentence instead.
+  const spoken = [
+    showDates ? fmt(s.date, { weekday: "long", day: "numeric", month: "long" }) : null,
+    s.start && s.end ? `${s.start} to ${s.end}` : s.kind === "work" ? "time missing" : "all day",
+    s.kind !== "work" ? KIND_LABEL[s.kind].toLowerCase() : s.start ? `${shiftName(s).toLowerCase()} shift` : "shift",
+    endsNextDay(s) ? "ends next day" : null,
+    s.confidence === "low" ? "hard to read, please check" : null,
+  ]
+    .filter(Boolean)
+    .join(", ");
+
   return (
-    <button className={`shift ${s.confidence === "low" ? "unsure" : ""}`} onClick={onClick}>
+    <button className={`shift ${s.confidence === "low" ? "unsure" : ""}`} onClick={onClick} aria-label={`${spoken}. Edit shift`}>
       <span className="shift-day">
         <span className="dow">{showDates ? fmt(s.date, { weekday: "short" }) : ""}</span>
         <span className="dom">{showDates ? fmt(s.date, { day: "numeric" }) : ""}</span>

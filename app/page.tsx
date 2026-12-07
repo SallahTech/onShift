@@ -18,14 +18,15 @@ const SAMPLE: [string, string[], boolean?][] = [
   What the highlighted row turns into, shown beside the rota. These are fixed
   strings rather than computed dates: the landing page is prerendered, and
   anything locale- or clock-dependent would differ between server and browser.
-  The five entries match Fatou's row above: N N _ _ E E L.
+  The five entries match Fatou's row above (N N _ _ E E L), using the same
+  code times as the demo rota: N 20:00–08:00, E 07:00–15:00, L 13:00–21:30.
 */
 const FATOU_SHIFTS: { day: string; date: string; name: string; time: string; part: "early" | "late" | "night" }[] = [
-  { day: "Mon", date: "5", name: "Night", time: "21:00 – 07:30", part: "night" },
-  { day: "Tue", date: "6", name: "Night", time: "21:00 – 07:30", part: "night" },
+  { day: "Mon", date: "5", name: "Night", time: "20:00 – 08:00", part: "night" },
+  { day: "Tue", date: "6", name: "Night", time: "20:00 – 08:00", part: "night" },
   { day: "Fri", date: "9", name: "Early", time: "07:00 – 15:00", part: "early" },
   { day: "Sat", date: "10", name: "Early", time: "07:00 – 15:00", part: "early" },
-  { day: "Sun", date: "11", name: "Late", time: "14:00 – 22:00", part: "late" },
+  { day: "Sun", date: "11", name: "Late", time: "13:00 – 21:30", part: "late" },
 ];
 
 export const metadata: Metadata = {

@@ -1639,3 +1639,11 @@ dialog.bottom-sheet::backdrop {
   color: var(--ink);
   text-decoration: underline;
 }
+
+.site-footer p a {
+  color: var(--pencil);
+}
+
+.site-footer p a:hover {
+  color: var(--ink);
+}
